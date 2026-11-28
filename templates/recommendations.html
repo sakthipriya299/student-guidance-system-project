@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StudentGuide - Career Recommendations</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #F5F8FC;
+            color: #173D5B;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: #173D5B;
+        }
+
+        .logo span {
+            color: #079BC9;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #079BC9;
+            font-weight: 600;
+        }
+
+        /* Main Section */
+        .container {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .heading .tag {
+            color: #079BC9;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-size: 38px;
+            font-weight: 800;
+            margin: 12px 0;
+            color: #173D5B;
+        }
+
+        h1 span {
+            color: #079BC9;
+        }
+
+        .welcome {
+            color: #657B8D;
+            font-size: 16px;
+        }
+
+        /* Recommendation Cards */
+        .recommendation-card {
+            background: white;
+            padding: 30px;
+            margin: 25px auto;
+            border-radius: 16px;
+            box-shadow: 0 5px 22px rgba(23,61,91,0.08);
+            border-left: 5px solid #079BC9;
+            transition: 0.3s;
+        }
+
+        .recommendation-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(23,61,91,0.13);
+        }
+
+        .card-label {
+            color: #079BC9;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .recommendation-card h2 {
+            color: #173D5B;
+            font-size: 25px;
+            margin: 12px 0 20px;
+        }
+
+        .recommendation-card p {
+            color: #526779;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 12px;
+        }
+
+        .recommendation-card b {
+            color: #173D5B;
+        }
+
+        /* Button */
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            background: #079BC9;
+            color: white;
+            text-decoration: none;
+            padding: 13px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #173D5B;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #8495A3;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 29px;
+            }
+
+            .container {
+                margin: 30px auto;
+            }
+
+            .recommendation-card {
+                padding: 22px;
+            }
+
+            nav {
+                padding: 16px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">🎓 Student<span>Guide</span></div>
+        <a href="/">Home</a>
+    </nav>
+
+    <div class="container">
+
+        <div class="heading">
+
+            <p class="tag">YOUR FUTURE STARTS HERE</p>
+
+            <h1>Discover Your Path.<br>
+                <span>Build Your Future.</span>
+            </h1>
+
+            <p class="welcome">
+                Welcome, {{ name }}! Your personalized career recommendations are ready.
+            </p>
+
+        </div>
+
+        <h2>Recommended Courses and Careers</h2>
+
+        {% for item in recommendations %}
+
+        <div class="recommendation-card">
+
+            <p class="card-label">Recommended Course</p>
+
+            <h2>{{ item.course }}</h2>
+
+            <p>
+                <b>Career Options:</b>
+                {{ item.careers }}
+            </p>
+
+            <p>
+                <b>Why this recommendation?</b>
+                {{ item.reason }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+        <center>
+            <a href="/" class="back-btn">← Back to Profile</a>
+        </center>
+
+    </div>
+
+    <div class="footer">
+        © 2026 StudentGuide | Student Guidance System
+    </div>
+
+</body>
+</html>
